@@ -1,0 +1,910 @@
+<!doctype html>
+<html class="light" lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Happy Valentine's Day Mutya</title>
+    <link rel="icon" href="img/logo.png" type="image/jpeg" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ec135b",
+              gold: "#d4af37",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221016",
+            },
+            fontFamily: {
+              display: ["Noto Serif", "serif"],
+              sans: ["Noto Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .letter-texture {
+        background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px);
+        background-size: 20px 20px;
+        opacity: 0.05;
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      .heart-fall {
+        position: fixed;
+        top: -10vh;
+        font-size: 1.5rem;
+        z-index: 0;
+        opacity: 0.7;
+        animation: fall linear forwards;
+        pointer-events: none;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-40px) scale(1.5);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-background-light text-[#1b0d12] font-display">
+    <div class="fixed top-0 left-0 right-0 z-50 px-4 py-3">
+      <div
+        class="glass-effect rounded-full shadow-lg border border-primary/10 px-4 py-2 flex items-center justify-between gap-3 max-w-md mx-auto"
+      >
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border-2 border-primary"
+            style="background-image: url(&quot;img/foto1.jpg&quot;)"
+          ></div>
+          <div class="flex-1 min-w-0">
+            <p class="text-primary text-xs font-bold leading-tight truncate">
+              Lagu Favorit Kita
+            </p>
+            <p
+              class="text-primary/60 text-[10px] font-normal leading-normal truncate"
+            >
+              Mutya & Ziddan
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="music-btn"
+          onclick="toggleMusic()"
+          class="flex shrink-0 items-center justify-center rounded-full size-8 bg-primary text-white shadow-md hover:scale-105 transition"
+        >
+          <span
+            class="material-symbols-outlined !text-[20px] fill-1"
+            id="music-icon"
+            >play_arrow</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <div class="relative min-h-screen flex flex-col">
+      <div class="h-screen w-full relative">
+        <div
+          class="absolute inset-0 bg-cover bg-center"
+          style="
+            background-image:
+              linear-gradient(rgba(0, 0, 0, 0.3), rgba(34, 16, 22, 0.8)),
+              url(&quot;img/Banner.png&quot;);
+          "
+        ></div>
+
+        <div
+          class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center gap-6"
+        >
+          <div class="flex flex-col gap-2">
+            <span class="text-gold uppercase tracking-[0.3em] text-xs font-bold"
+              >14 Februari 2026</span
+            >
+            <h1 class="text-white text-5xl font-black leading-tight">
+              For My Mutya
+            </h1>
+            <h2
+              class="text-white/90 text-lg font-normal italic leading-relaxed max-w-xs mx-auto"
+            >
+              Setiap detik bersamamu adalah hadiah terindah. Happy Valentine's
+              Day, Sayang.
+            </h2>
+          </div>
+          <div
+            class="mt-6 p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 inline-block"
+          >
+            <p
+              class="text-white text-xs font-bold uppercase tracking-widest mb-2"
+            >
+              Kita sudah bersama selama:
+            </p>
+            <div
+              id="timer"
+              class="text-white font-mono text-xl md:text-2xl font-bold flex gap-4 justify-center"
+            >
+              <span id="days">0</span> Hari <span id="hours">0</span> Jam
+              <span id="minutes">0</span> Menit
+            </div>
+          </div>
+
+          <button
+            onclick="document.getElementById('letter-section').scrollIntoView()"
+            class="mt-8 rounded-full h-14 px-8 bg-primary text-white text-base font-bold shadow-xl hover:scale-105 transition-transform border-2 border-primary/20 flex items-center gap-2"
+          >
+            <span>Baca Suratnya</span>
+            <span class="material-symbols-outlined">favorite</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section id="letter-section" class="relative py-20 px-4">
+      <div class="max-w-md mx-auto reveal">
+        <h4
+          class="text-primary text-xs font-bold uppercase tracking-[0.4em] mb-12 text-center"
+        >
+          A Love Letter
+        </h4>
+
+        <div
+          class="relative p-8 rounded-xl bg-white shadow-2xl border border-gold/20 overflow-hidden transform hover:-rotate-1 transition duration-500"
+        >
+          <div class="letter-texture absolute inset-0"></div>
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-8">
+              <div class="text-gold">
+                <span class="material-symbols-outlined !text-4xl"
+                  >auto_awesome</span
+                >
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-bold text-primary/40 uppercase">
+                  To: Mutya Cantik
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="space-y-4 text-[#1b0d12] italic leading-relaxed text-lg font-serif"
+            >
+              <p>Dear Mutya,</p>
+              <p>
+                Sambil bikin codingan ini, aku sadar betapa beruntungnya aku
+                punya kamu. Kamu itu seperti error handler di hidupku—selalu
+                bikin tenang kalau ada masalah.
+              </p>
+              <p>
+                Website sederhana ini cuma cara kecil buat bilang makasih karena
+                udah nemenin aku selama ini, dari main bareng sampai hal-hal
+                random lainnya.
+              </p>
+              <p>
+                Semoga di tahun 2026 ini, resolusi kita tercapai bareng-bareng
+                ya.
+              </p>
+              <p class="pt-4 font-bold text-primary">Love,</p>
+              <p class="font-bold text-primary text-2xl">Ziddan.</p>
+            </div>
+
+            <div class="mt-12 flex justify-center">
+              <div
+                onclick="toggleFallingHearts()"
+                class="cursor-pointer size-16 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/40 animate-pulse hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined !text-3xl"
+                  >favorite</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-10 reveal">
+        <p class="text-[#1b0d12] mb-4 font-bold">
+          Klik tombol di bawah ini kalau kamu ragu:
+        </p>
+        <button
+          onclick="showReason()"
+          class="px-6 py-2 bg-pink-500 text-white rounded-full shadow hover:bg-pink-600 transition"
+        >
+          Kenapa Ziddan Sayang Mutya?
+        </button>
+        <div
+          id="reason-container"
+          class="mt-4 p-4 rounded-xl bg-white/80 border border-primary/20 shadow-inner min-h-[60px] max-w-sm mx-auto flex items-center justify-center text-primary text-lg font-serif italic transition-all duration-300"
+        ></div>
+      </div>
+    </section>
+
+    <section class="bg-[#fcf8f9] py-16 overflow-hidden">
+      <div class="px-6 mb-8">
+        <h4
+          class="text-primary text-xs font-bold uppercase tracking-[0.4em] mb-2"
+        >
+          Our Timeline
+        </h4>
+        <h3 class="text-3xl font-black text-[#1b0d12]">Our Memories</h3>
+      </div>
+
+      <div class="relative group">
+        <!-- Tombol Kiri -->
+        <button
+          onclick="scrollTimeline(-1)"
+          class="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-primary p-3 rounded-full shadow-lg backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100 disabled:opacity-0 hidden md:block"
+        >
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+
+        <!-- Container Timeline -->
+        <div
+          id="timeline-container"
+          class="flex gap-4 overflow-x-auto px-6 pb-8 snap-x cursor-grab active:cursor-grabbing scroll-smooth"
+        >
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto5.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto5.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Kenangan 1
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">Awal Cerita</p>
+            </div>
+          </div>
+
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto6.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto6.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Momen Spesial
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">First Date</p>
+            </div>
+          </div>
+
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto7.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto7.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Braga
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">Es krim Bareng</p>
+            </div>
+          </div>
+
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto8.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto8.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Museum Day
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">First Museum Visit</p>
+            </div>
+          </div>
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto9.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto9.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Photo Booth
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">1st Photo Booth</p>
+            </div>
+          </div>
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto10.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto10.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Valentine's Day
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">
+                First Valentine's Day
+              </p>
+            </div>
+          </div>
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto11.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto11.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Photo Booth
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">2nd Photo Booth</p>
+            </div>
+          </div>
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto12.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto12.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Hotel
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">1st Hotel Visit</p>
+            </div>
+          </div>
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto13.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto13.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Wedding
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">Ajeng Wedding</p>
+            </div>
+          </div>
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto14.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto14.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Hotel
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">2nd Hotel Visit</p>
+            </div>
+          </div>
+          <div class="min-w-[280px] snap-center flex flex-col gap-3 reveal">
+            <div
+              onclick="zoomImage('img/foto15.jpg')"
+              class="cursor-pointer bg-cover bg-center aspect-[3/4] rounded-xl shadow-lg border-4 border-white hover:scale-105 transition-transform duration-300"
+              style="background-image: url(&quot;img/foto15.jpg&quot;)"
+            ></div>
+            <div class="px-1">
+              <p
+                class="text-gold text-[10px] font-bold uppercase tracking-widest"
+              >
+                Hotel
+              </p>
+              <p class="text-[#1b0d12] text-lg font-bold">3rd Hotel Visit</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicators -->
+        <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-2">
+          <button class="dot active" onclick="scrollToIndex(0)"></button>
+          <button class="dot" onclick="scrollToIndex(1)"></button>
+          <button class="dot" onclick="scrollToIndex(2)"></button>
+        </div>
+
+        <!-- Tombol Kanan -->
+        <button
+          onclick="scrollTimeline(1)"
+          class="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-primary p-3 rounded-full shadow-lg backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100 disabled:opacity-0 hidden md:block"
+        >
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="py-20 px-6 text-center bg-white reveal">
+      <div class="max-w-xs mx-auto space-y-8">
+        <h2 class="text-3xl font-black text-[#1b0d12] leading-tight">
+          Can't wait for our next chapter.
+        </h2>
+        <a
+          href="https://wa.me/6289663918472?text=I+Love+You+Too+Ziddan!"
+          class="inline-block w-full rounded-xl py-4 bg-primary text-white text-base font-bold shadow-lg shadow-primary/20"
+        >
+          Kirim Pesan ke Aku ❤️
+        </a>
+        <p
+          class="text-primary/40 text-xs font-medium tracking-widest uppercase"
+        >
+          Yours Truly, Ziddan.
+        </p>
+      </div>
+    </section>
+
+    <div
+      id="video-container"
+      class="fixed bottom-0 right-0 pointer-events-none opacity-0"
+    >
+      <div id="player"></div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div
+      id="zoom-modal"
+      class="fixed inset-0 z-[100] bg-black/90 hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300"
+      onclick="closeZoom()"
+    >
+      <img
+        id="zoomed-image"
+        src=""
+        alt="Zoomed Memory"
+        class="max-h-[90vh] max-w-full rounded-lg shadow-2xl transform scale-90 transition-transform duration-300"
+        onclick="event.stopPropagation()"
+      />
+      <button
+        onclick="closeZoom()"
+        class="absolute top-4 right-4 text-white hover:text-primary transition"
+      >
+        <span class="material-symbols-outlined !text-4xl">close</span>
+      </button>
+    </div>
+
+    <script>
+      var player;
+      var isReady = false;
+      var isPlaying = false;
+      var videoId = "OErndIcI8gE"; // Pamungkas - To The Bone
+
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player("player", {
+          height: "1", // Jangan 0
+          width: "1", // Jangan 0
+          videoId: videoId,
+          playerVars: {
+            playsinline: 1,
+            controls: 0,
+            loop: 1,
+            origin: window.location.origin,
+          },
+          events: {
+            onReady: onPlayerReady,
+            onStateChange: onPlayerStateChange,
+            onError: onPlayerError, // Tambahan buat cek error
+          },
+        });
+      }
+
+      function onPlayerReady(event) {
+        isReady = true;
+        console.log("Musik siap! Silakan klik tombol play.");
+      }
+
+      function onPlayerStateChange(event) {
+        // Jika video selesai, ulangi
+        if (event.data === YT.PlayerState.ENDED) {
+          player.playVideo();
+        }
+      }
+
+      // Fungsi Cek Error YouTube
+      function onPlayerError(event) {
+        console.error("Error YouTube:", event.data);
+        alert(
+          "Video tidak bisa diputar (Error " +
+            event.data +
+            "). Coba ganti ID video lain.",
+        );
+      }
+
+      function toggleMusic() {
+        const btn = document.getElementById("music-btn");
+        const icon = document.getElementById("music-icon");
+
+        if (!isReady) {
+          console.log("Player belum siap...");
+          return;
+        }
+
+        if (isPlaying) {
+          player.pauseVideo();
+          icon.innerText = "play_arrow";
+          btn.classList.remove("animate-pulse");
+          console.log("Musik dipause");
+          isPlaying = false;
+        } else {
+          player.playVideo();
+          icon.innerText = "pause";
+          btn.classList.add("animate-pulse");
+          console.log("Musik diputar");
+          isPlaying = true;
+        }
+      }
+
+      // Load API
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      var firstScriptTag = document.getElementsByTagName("script")[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+      // --- LOGIC TIMER ---
+      const startDate = new Date("2023-06-03"); // <--- GANTI TANGGAL JADIAN KALIAN DI SINI (Format: YYYY-MM-DD)
+
+      function updateTimer() {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        // Pastikan elemen ada sebelum di-update (mencegah error)
+        if (document.getElementById("days")) {
+          document.getElementById("days").innerText = days;
+          document.getElementById("hours").innerText = hours;
+          document.getElementById("minutes").innerText = minutes;
+        }
+      }
+
+      // Update setiap 1 detik
+      setInterval(updateTimer, 1000);
+      updateTimer(); // Jalankan langsung saat load
+
+      // --- LOGIC JATUH CINTA (HATI) ---
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart-fall");
+        heart.innerText = "❤️"; // Bisa ganti emoji lain: 🌸, 💖, 🌹
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s"; // Durasi acak 3-5 detik
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000); // Hapus elemen setelah 5 detik biar memori aman
+      }
+
+      // Fungsi suara "Magic Chime" yang lebih romantis
+      function playRomanticSound() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        const audioCtx = new AudioContext();
+
+        // Nada C Major (C5, E5, G5, C6) untuk efek "ting" yang manis
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          const now = audioCtx.currentTime + i * 0.05; // Delay sedikit tiap nada (arpeggio)
+
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(0.1, now + 0.02); // Attack lembut
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5); // Decay panjang
+
+          osc.start(now);
+          osc.stop(now + 1.5);
+        });
+      }
+
+      let heartInterval;
+      function toggleFallingHearts() {
+        playRomanticSound();
+        if (!heartInterval) {
+          createHeart(); // Muncul satu langsung saat klik
+          heartInterval = setInterval(createHeart, 300);
+        } else {
+          clearInterval(heartInterval);
+          heartInterval = null;
+        }
+      }
+
+      // Fungsi suara "Dreamy Harp" untuk tombol alasan
+      function playReasonSound() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const audioCtx = new AudioContext();
+
+        // Chord F Major 7 (F4, A4, C5, E5) - Nuansa hangat & romantis
+        const notes = [349.23, 440.0, 523.25, 659.25];
+
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "triangle"; // Suara lebih lembut/berisi dibanding sine
+          osc.frequency.value = freq;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          const now = audioCtx.currentTime;
+          const startTime = now + i * 0.08; // Strumming effect (jeda antar nada)
+
+          gain.gain.setValueAtTime(0, startTime);
+          gain.gain.linearRampToValueAtTime(0.08, startTime + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 2.5);
+
+          osc.start(startTime);
+          osc.stop(startTime + 2.5);
+        });
+      }
+
+      // --- LOGIC ALASAN ---
+      const reasons = [
+        "Karena senyum kamu bikin aku lupa codingan error.",
+        "Karena kamu selalu support aku pas lagi capek kuliah.",
+        "Karena kamu pendengar yang baik.",
+        "Karena masakan kamu enak!",
+        "Karena cuma kamu yang ngerti jokes garing aku.",
+        "Simpel, karena itu kamu.",
+      ];
+
+      let lastReasonIndex = -1;
+      let typingTimeout;
+
+      function showReason() {
+        playReasonSound();
+        const container = document.getElementById("reason-container");
+
+        // Cari alasan baru yang beda dari sebelumnya
+        let random;
+        do {
+          random = Math.floor(Math.random() * reasons.length);
+        } while (random === lastReasonIndex);
+        lastReasonIndex = random;
+
+        const text = `"${reasons[random]}"`;
+
+        // Reset & Efek Mengetik
+        container.innerHTML = "";
+        clearTimeout(typingTimeout);
+
+        let i = 0;
+        function typeWriter() {
+          if (i < text.length) {
+            container.innerHTML += text.charAt(i);
+            i++;
+            typingTimeout = setTimeout(typeWriter, 50);
+          }
+        }
+        typeWriter();
+      }
+
+      // --- INTERACTIVE: SCROLL REVEAL ---
+      const observerOptions = {
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // --- INTERACTIVE: IMAGE ZOOM ---
+      function zoomImage(url) {
+        const modal = document.getElementById("zoom-modal");
+        const img = document.getElementById("zoomed-image");
+
+        img.src = url;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        // Timeout biar transisi opacity jalan
+        setTimeout(() => {
+          modal.classList.remove("opacity-0");
+          img.classList.remove("scale-90");
+          img.classList.add("scale-100");
+        }, 10);
+      }
+
+      function closeZoom() {
+        const modal = document.getElementById("zoom-modal");
+        const img = document.getElementById("zoomed-image");
+
+        modal.classList.add("opacity-0");
+        img.classList.remove("scale-100");
+        img.classList.add("scale-90");
+
+        setTimeout(() => {
+          modal.classList.remove("flex");
+          modal.classList.add("hidden");
+          img.src = ""; // Reset src
+        }, 300);
+      }
+
+      // --- INTERACTIVE: TIMELINE SCROLL & DRAG ---
+      const timelineContainer = document.getElementById("timeline-container");
+
+      // Efek Suara Klik Halus
+      function playClickSound() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const audioCtx = new AudioContext();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.frequency.value = 800; // Nada agak tinggi tapi lembut
+        osc.type = "sine";
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime); // Volume kecil
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          audioCtx.currentTime + 0.1,
+        );
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.1);
+      }
+
+      // 1. Fungsi Tombol Panah
+      function scrollTimeline(direction) {
+        playClickSound();
+        const scrollAmount = 320; // Lebar kartu + gap
+        timelineContainer.scrollBy({
+          left: direction * scrollAmount,
+          behavior: "smooth",
+        });
+      }
+
+      // 2. Fungsi Indikator Titik (Dots)
+      function scrollToIndex(index) {
+        playClickSound();
+        const maxScroll =
+          timelineContainer.scrollWidth - timelineContainer.clientWidth;
+        let targetScroll = 0;
+
+        // Bagi area scroll menjadi 3 bagian (Awal, Tengah, Akhir)
+        if (index === 0) targetScroll = 0;
+        else if (index === 1) targetScroll = maxScroll / 2;
+        else if (index === 2) targetScroll = maxScroll;
+
+        timelineContainer.scrollTo({
+          left: targetScroll,
+          behavior: "smooth",
+        });
+      }
+
+      // Update Dot Aktif saat di-scroll
+      timelineContainer.addEventListener("scroll", () => {
+        const scrollLeft = timelineContainer.scrollLeft;
+        const maxScroll =
+          timelineContainer.scrollWidth - timelineContainer.clientWidth;
+        const dots = document.querySelectorAll(".dot");
+
+        dots.forEach((dot) => dot.classList.remove("active"));
+
+        if (scrollLeft < maxScroll / 3) {
+          dots[0].classList.add("active");
+        } else if (scrollLeft < (maxScroll * 2) / 3) {
+          dots[1].classList.add("active");
+        } else {
+          dots[2].classList.add("active");
+        }
+      });
+
+      // 3. Fungsi Mouse Drag (Grab & Move)
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      timelineContainer.addEventListener("mousedown", (e) => {
+        isDown = true;
+        timelineContainer.style.cursor = "grabbing";
+        timelineContainer.style.scrollBehavior = "auto"; // Matikan smooth biar responsif
+        timelineContainer.style.scrollSnapType = "none"; // Matikan snap saat drag
+        startX = e.pageX - timelineContainer.offsetLeft;
+        scrollLeft = timelineContainer.scrollLeft;
+      });
+
+      const stopDragging = () => {
+        isDown = false;
+        timelineContainer.style.cursor = "grab";
+        timelineContainer.style.scrollBehavior = "smooth";
+        timelineContainer.style.scrollSnapType = "x mandatory";
+      };
+
+      timelineContainer.addEventListener("mouseleave", stopDragging);
+      timelineContainer.addEventListener("mouseup", stopDragging);
+
+      timelineContainer.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - timelineContainer.offsetLeft;
+        const walk = (x - startX) * 2; // Kecepatan scroll
+        timelineContainer.scrollLeft = scrollLeft - walk;
+      });
+    </script>
+  </body>
+</html>
